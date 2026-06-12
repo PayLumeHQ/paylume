@@ -13,11 +13,21 @@
     "format": "prettier --check .",
     "format:write": "prettier --write .",
     "contracts:build": "cargo build --workspace --manifest-path contracts/Cargo.toml",
+    "contracts:clippy": "cargo clippy --workspace --manifest-path contracts/Cargo.toml --all-targets -- -D warnings",
     "contracts:test": "cargo test --workspace --manifest-path contracts/Cargo.toml"
   },
   "devDependencies": {
     "prettier": "^3.3.3",
     "typescript": "^5.5.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "axios": "1.17.0",
+      "fast-jwt": "6.2.4",
+      "fast-uri": "3.1.2",
+      "glob": "10.5.0",
+      "protobufjs": "7.5.6"
+    }
   },
   "packageManager": "pnpm@10.33.2",
   "engines": {
