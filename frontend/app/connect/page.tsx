@@ -1,4 +1,4 @@
-import { WalletConnect } from '@/components/wallet-connect';
+import { WalletConnect } from "@/components/wallet-connect";
 
 export default function ConnectPage() {
   return (

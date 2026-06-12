@@ -17,16 +17,16 @@ PayLume is designed around a simple rule: customers and merchants keep control o
 
 ## Current Stack
 
-| Area | Technology |
-| --- | --- |
-| Frontend | Next.js 14, React 18, TypeScript, Tailwind CSS |
-| Wallets | `@creit.tech/stellar-wallets-kit`, Freighter, LOBSTR, xBull, Rabet, Albedo |
-| Backend | Fastify, TypeScript, Prisma |
-| Database | PostgreSQL |
-| Queue-ready services | Redis, BullMQ |
-| Blockchain | Stellar Horizon, Stellar RPC, Soroban |
-| Contracts | Rust, `soroban-sdk = "23.0.3"` |
-| Package manager | pnpm 10 |
+| Area                 | Technology                                                                 |
+| -------------------- | -------------------------------------------------------------------------- |
+| Frontend             | Next.js 14, React 18, TypeScript, Tailwind CSS                             |
+| Wallets              | `@creit.tech/stellar-wallets-kit`, Freighter, LOBSTR, xBull, Rabet, Albedo |
+| Backend              | Fastify, TypeScript, Prisma                                                |
+| Database             | PostgreSQL                                                                 |
+| Queue-ready services | Redis, BullMQ                                                              |
+| Blockchain           | Stellar Horizon, Stellar RPC, Soroban                                      |
+| Contracts            | Rust, `soroban-sdk = "23.0.3"`                                             |
+| Package manager      | pnpm 10                                                                    |
 
 The JavaScript Stellar SDK is pinned to `@stellar/stellar-sdk@15.1.0`, which is the installable package version used by this project.
 
@@ -93,12 +93,12 @@ The backend owns metadata, auth sessions, merchant records, API keys, payment li
 
 The contracts live in `contracts/` as a Rust workspace:
 
-| Contract | Responsibility |
-| --- | --- |
-| `merchant-registry` | Register merchant wallet addresses, metadata URIs, and active status. |
-| `payment-intent` | Record payment intent amount, asset, expiration, metadata hash, paid amount, payer, and status. |
-| `subscription-manager` | Store merchant plans and customer subscription state. |
-| `refund-registry` | Record signed refund metadata and totals by payment. |
+| Contract               | Responsibility                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `merchant-registry`    | Register merchant wallet addresses, metadata URIs, and active status.                           |
+| `payment-intent`       | Record payment intent amount, asset, expiration, metadata hash, paid amount, payer, and status. |
+| `subscription-manager` | Store merchant plans and customer subscription state.                                           |
+| `refund-registry`      | Record signed refund metadata and totals by payment.                                            |
 
 The contracts are intentionally non-custodial. Payment transfers should move directly between customer and merchant wallets unless a future escrow contract is explicitly introduced and audited.
 
@@ -130,25 +130,25 @@ cp .env.example .env
 
 Key variables:
 
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string. |
-| `REDIS_URL` | Redis connection string for queue-ready services. |
-| `JWT_SECRET` | Secret used by Fastify JWT. Use a long random value outside local dev. |
-| `API_KEY_SECRET` | Secret used for API key hashing/signing flows. |
-| `WEBHOOK_SECRET` | Secret used to sign webhook payloads. |
-| `STELLAR_NETWORK` | `testnet` or `mainnet`. |
-| `STELLAR_NETWORK_PASSPHRASE` | Stellar network passphrase. |
-| `STELLAR_HORIZON_URL` | Horizon URL for account and transaction data. |
-| `STELLAR_RPC_URL` | Soroban RPC URL. |
-| `USDC_ASSET_CODE` | Asset code for Stellar USDC, usually `USDC`. |
-| `USDC_ASSET_ISSUER` | Issuer address for the configured USDC asset. |
-| `FRONTEND_URL` | Public frontend URL. |
-| `BACKEND_URL` | Public backend URL. |
-| `MERCHANT_REGISTRY_CONTRACT_ID` | Deployed Soroban contract ID. |
-| `PAYMENT_INTENT_CONTRACT_ID` | Deployed Soroban contract ID. |
-| `SUBSCRIPTION_MANAGER_CONTRACT_ID` | Deployed Soroban contract ID. |
-| `REFUND_REGISTRY_CONTRACT_ID` | Deployed Soroban contract ID. |
+| Variable                           | Purpose                                                                |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| `DATABASE_URL`                     | PostgreSQL connection string.                                          |
+| `REDIS_URL`                        | Redis connection string for queue-ready services.                      |
+| `JWT_SECRET`                       | Secret used by Fastify JWT. Use a long random value outside local dev. |
+| `API_KEY_SECRET`                   | Secret used for API key hashing/signing flows.                         |
+| `WEBHOOK_SECRET`                   | Secret used to sign webhook payloads.                                  |
+| `STELLAR_NETWORK`                  | `testnet` or `mainnet`.                                                |
+| `STELLAR_NETWORK_PASSPHRASE`       | Stellar network passphrase.                                            |
+| `STELLAR_HORIZON_URL`              | Horizon URL for account and transaction data.                          |
+| `STELLAR_RPC_URL`                  | Soroban RPC URL.                                                       |
+| `USDC_ASSET_CODE`                  | Asset code for Stellar USDC, usually `USDC`.                           |
+| `USDC_ASSET_ISSUER`                | Issuer address for the configured USDC asset.                          |
+| `FRONTEND_URL`                     | Public frontend URL.                                                   |
+| `BACKEND_URL`                      | Public backend URL.                                                    |
+| `MERCHANT_REGISTRY_CONTRACT_ID`    | Deployed Soroban contract ID.                                          |
+| `PAYMENT_INTENT_CONTRACT_ID`       | Deployed Soroban contract ID.                                          |
+| `SUBSCRIPTION_MANAGER_CONTRACT_ID` | Deployed Soroban contract ID.                                          |
+| `REFUND_REGISTRY_CONTRACT_ID`      | Deployed Soroban contract ID.                                          |
 
 ## Local Development
 

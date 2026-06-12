@@ -8,12 +8,13 @@
 
 body {
   margin: 0;
-  background: #0A0A0B;
-  color: #FFFFFF;
+  background: #0a0a0b;
+  color: #ffffff;
 }
 
 @keyframes pulse-bar {
-  0%, 100% {
+  0%,
+  100% {
     transform: scaleX(0.72);
     opacity: 0.75;
   }
@@ -52,9 +53,17 @@ body {
 
 .paylume-radial {
   background:
-    radial-gradient(circle at 18% 18%, rgba(20, 182, 255, 0.18), transparent 28%),
-    radial-gradient(circle at 82% 34%, rgba(124, 58, 237, 0.18), transparent 28%),
-    linear-gradient(180deg, rgba(10, 10, 11, 0.25), #0A0A0B 84%);
+    radial-gradient(
+      circle at 18% 18%,
+      rgba(20, 182, 255, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 82% 34%,
+      rgba(124, 58, 237, 0.18),
+      transparent 28%
+    ),
+    linear-gradient(180deg, rgba(10, 10, 11, 0.25), #0a0a0b 84%);
 }
 
 .paylume-fade {

@@ -1,9 +1,9 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const publicKey = 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF';
+  const publicKey = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
   await prisma.user.upsert({
     where: { publicKey },
     update: {},
@@ -11,20 +11,20 @@ async function main() {
       publicKey,
       merchant: {
         create: {
-          name: 'Demo Paylume Merchant',
+          name: "Demo Paylume Merchant",
           walletAddress: publicKey,
           paymentLinks: {
             create: {
-              slug: 'demo-xlm',
-              amount: '25.00',
-              assetCode: 'XLM',
-              description: 'Demo Stellar payment link',
-              allowPartial: true
-            }
-          }
-        }
-      }
-    }
+              slug: "demo-xlm",
+              amount: "25.00",
+              assetCode: "XLM",
+              description: "Demo Stellar payment link",
+              allowPartial: true,
+            },
+          },
+        },
+      },
+    },
   });
 }
 
