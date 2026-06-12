@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Framework and build output
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Rust and Soroban build output
+target/
+contracts/target/
+*.wasm
+*.rlib
+*.rmeta
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+backend/prisma/dev.db
+
+# Logs and diagnostics
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local assistant artifacts
+.codex/
+.agents/
+.ai/
