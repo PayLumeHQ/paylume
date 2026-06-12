@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+  "merchant-registry",
+  "payment-intent",
+  "subscription-manager",
+  "refund-registry"
+]
+
+[workspace.dependencies]
+soroban-sdk = "23.0.3"
