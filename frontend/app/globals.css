@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #0A0A0B;
+  color: #FFFFFF;
+}
+
+@keyframes pulse-bar {
+  0%, 100% {
+    transform: scaleX(0.72);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rail {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.paylume-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.paylume-radial {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(20, 182, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 34%, rgba(124, 58, 237, 0.18), transparent 28%),
+    linear-gradient(180deg, rgba(10, 10, 11, 0.25), #0A0A0B 84%);
+}
+
+.paylume-fade {
+  animation: slide-up 560ms ease both;
+}
+
+.paylume-pulse-bar {
+  animation: pulse-bar 2.8s ease-in-out infinite;
+  transform-origin: left;
+}
+
+.paylume-rail {
+  animation: rail 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paylume-fade,
+  .paylume-pulse-bar,
+  .paylume-rail {
+    animation: none;
+  }
+}
