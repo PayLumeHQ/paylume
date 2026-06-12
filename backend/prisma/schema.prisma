@@ -1,0 +1,248 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentStatus {
+  pending
+  partially_paid
+  paid
+  expired
+  refunded
+  failed
+}
+
+enum SubscriptionStatus {
+  active
+  past_due
+  canceled
+  incomplete
+}
+
+model User {
+  id         String   @id @default(cuid())
+  publicKey String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  merchant   Merchant?
+  wallets    Wallet[]
+}
+
+model Wallet {
+  id        String   @id @default(cuid())
+  userId    String
+  publicKey String   @unique
+  label     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Merchant {
+  id               String             @id @default(cuid())
+  userId           String             @unique
+  name             String
+  walletAddress    String
+  metadataUri      String?
+  active           Boolean            @default(true)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  user             User               @relation(fields: [userId], references: [id])
+  apiKeys          ApiKey[]
+  paymentLinks     PaymentLink[]
+  paymentIntents   PaymentIntent[]
+  invoices         Invoice[]
+  subscriptionPlans SubscriptionPlan[]
+  refunds          Refund[]
+  webhookEndpoints WebhookEndpoint[]
+}
+
+model AuthChallenge {
+  id        String    @id @default(cuid())
+  publicKey String
+  nonce     String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  merchantId String
+  name       String
+  prefix     String
+  hash       String
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  merchant   Merchant  @relation(fields: [merchantId], references: [id])
+}
+
+model PaymentLink {
+  id           String          @id @default(cuid())
+  merchantId   String
+  slug         String          @unique
+  amount       String?
+  assetCode    String
+  assetIssuer  String?
+  description  String
+  allowPartial Boolean         @default(false)
+  openAmount   Boolean         @default(false)
+  expiresAt    DateTime?
+  successUrl   String?
+  cancelUrl    String?
+  metadata     Json?
+  archivedAt   DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  merchant     Merchant        @relation(fields: [merchantId], references: [id])
+  intents      PaymentIntent[]
+}
+
+model PaymentIntent {
+  id               String          @id @default(cuid())
+  merchantId       String
+  paymentLinkId    String?
+  amount           String
+  amountPaid       String          @default("0")
+  assetCode        String
+  assetIssuer      String?
+  status           PaymentStatus   @default(pending)
+  payerAddress     String?
+  contractIntentId String?
+  metadataHash     String?
+  expiresAt        DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  merchant         Merchant        @relation(fields: [merchantId], references: [id])
+  paymentLink      PaymentLink?    @relation(fields: [paymentLinkId], references: [id])
+  payments         Payment[]
+  attempts         PaymentAttempt[]
+  refunds          Refund[]
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  paymentIntentId String
+  transactionHash String        @unique
+  amount          String
+  assetCode       String
+  payerAddress    String
+  confirmedAt     DateTime?
+  createdAt       DateTime      @default(now())
+  intent          PaymentIntent @relation(fields: [paymentIntentId], references: [id])
+}
+
+model PaymentAttempt {
+  id              String        @id @default(cuid())
+  paymentIntentId String
+  walletAddress   String?
+  status          String
+  error           String?
+  transactionHash String?
+  createdAt       DateTime      @default(now())
+  intent          PaymentIntent @relation(fields: [paymentIntentId], references: [id])
+}
+
+model Invoice {
+  id          String        @id @default(cuid())
+  merchantId  String
+  number      String
+  customerEmail String?
+  amount      String
+  assetCode   String
+  status      PaymentStatus @default(pending)
+  dueAt       DateTime?
+  createdAt   DateTime      @default(now())
+  merchant    Merchant      @relation(fields: [merchantId], references: [id])
+}
+
+model Customer {
+  id            String         @id @default(cuid())
+  walletAddress String?        @unique
+  email         String?
+  createdAt     DateTime       @default(now())
+  subscriptions Subscription[]
+}
+
+model SubscriptionPlan {
+  id              String         @id @default(cuid())
+  merchantId      String
+  name            String
+  price           String
+  assetCode       String
+  assetIssuer     String?
+  billingInterval String
+  metadataHash    String?
+  active          Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  merchant        Merchant       @relation(fields: [merchantId], references: [id])
+  subscriptions   Subscription[]
+}
+
+model Subscription {
+  id        String             @id @default(cuid())
+  planId    String
+  customerId String
+  status    SubscriptionStatus @default(active)
+  nextBillingAt DateTime
+  createdAt DateTime           @default(now())
+  plan      SubscriptionPlan   @relation(fields: [planId], references: [id])
+  customer  Customer           @relation(fields: [customerId], references: [id])
+}
+
+model Refund {
+  id              String        @id @default(cuid())
+  merchantId      String
+  paymentIntentId String
+  amount          String
+  assetCode       String
+  transactionHash String?
+  metadataHash    String?
+  createdAt       DateTime      @default(now())
+  merchant        Merchant      @relation(fields: [merchantId], references: [id])
+  intent          PaymentIntent @relation(fields: [paymentIntentId], references: [id])
+}
+
+model WebhookEndpoint {
+  id         String            @id @default(cuid())
+  merchantId String
+  url        String
+  active     Boolean           @default(true)
+  createdAt  DateTime          @default(now())
+  merchant   Merchant          @relation(fields: [merchantId], references: [id])
+  deliveries WebhookDelivery[]
+}
+
+model WebhookEvent {
+  id          String            @id @default(cuid())
+  event       String
+  payload     Json
+  createdAt   DateTime          @default(now())
+  deliveries  WebhookDelivery[]
+}
+
+model WebhookDelivery {
+  id         String          @id @default(cuid())
+  endpointId String
+  eventId    String
+  statusCode Int?
+  attempt    Int             @default(0)
+  error      String?
+  deliveredAt DateTime?
+  createdAt  DateTime        @default(now())
+  endpoint   WebhookEndpoint @relation(fields: [endpointId], references: [id])
+  event      WebhookEvent    @relation(fields: [eventId], references: [id])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+}
