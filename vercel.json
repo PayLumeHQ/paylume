@@ -1,0 +1,6 @@
+{
+  "buildCommand": "pnpm --filter @paylume/frontend build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "frontend/.next",
+  "framework": "nextjs"
+}
